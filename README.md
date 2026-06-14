@@ -78,9 +78,30 @@ AI 输出后对照人工判断，用 `docs/manual-review-template.md` 逐项检�
 | 豆包 Desktop / Web | 上传场景包文件夹，上传脱敏文件，复制提示词 | 适合单个场景试用，不适合一次性加载全部 97 个技能文件 |
 | 腾讯元宝 / 马维斯 | 上传文件夹或粘贴场景说明和脱敏资料 | 同上，注意单次上传文件大小限制 |
 | Trae Solo | 打开整个仓库文件夹，按场景说明让 AI 读取对应文件 | 适合本地使用，不依赖网络 |
-| Claude Desktop | 上传文件到对话，或配置 MCP 接入 | MCP 接入需要额外配置，适合长期使用 |
+| Claude Desktop | **推荐方式**：上传 `SKILL.md` 安装技能，AI 自动按需读取仓库内的 97 个 skill 文件处理业务<br>高级方式：配置 MCP 服务 | 需先 `git clone` 仓库到本地，然后上传 SKILL.md |
 | Claude Code / Codex / Cursor | 直接打开仓库目录，AI 可以读取所有文件 | 需要一定的 AI 编程工具使用经验 |
 | 手机端 AI | 复制单个场景说明和脱敏资料到对话框 | 只适合简单场景试用，不适合复杂资料 |
+
+---
+
+### Claude Desktop 安装方法（推荐）
+
+这是最核心的接入方式——上传后 AI 会**自动按场景选择对应的 skill 文件**，无需手动挑选：
+
+**1. 克隆仓库到本地**
+```bash
+git clone https://github.com/philip-wong2026/china-construction-fintax-skills.git
+```
+记下克隆后的文件夹路径（例如 `/Users/yourname/china-construction-fintax-skills`）。
+
+**2. 上传 SKILL.md**
+- 打开 Claude Desktop → Settings → Skills → Upload skill
+- 将仓库根目录下的 `SKILL.md` 文件拖入上传区域
+
+**3. 开始使用**
+- 直接向 Claude 描述你的业务场景（如"帮我检查这份脱敏科目余额表的快报资料完整性"）
+- AI 会自动定位你本地克隆的仓库，按需加载对应的 skill 文件
+- 每次会话首次使用时，AI 会询问仓库路径（如果你克隆到了默认路径外的位置）
 
 ---
 
